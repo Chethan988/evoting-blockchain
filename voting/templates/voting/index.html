@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blockchain Voting System</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:50px;
+}
+
+form{
+border:1px solid #ddd;
+padding:20px;
+width:300px;
+margin:auto;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+background-color:#4CAF50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+a{
+display:block;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🗳 Blockchain Voting System</h1>
+
+<form action="/vote/" method="post">
+
+{% csrf_token %}
+
+<label>Voter ID</label><br>
+<input type="text" name="voter"><br><br>
+
+<label>Candidate</label><br>
+
+<select name="candidate">
+<option value="Alice">Alice</option>
+<option value="Bob">Bob</option>
+</select>
+
+<br><br>
+
+<button type="submit">Cast Vote</button>
+
+</form>
+
+<br>
+
+<a href="/mine/">⛏ Mine Block</a>
+<a href="/results/">📊 View Results</a>
+<a href="/chain/">🔗 View Blockchain</a>
+
+</body>
+</html>

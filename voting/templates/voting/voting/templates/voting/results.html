@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voting Results</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+margin-top:50px;
+}
+
+table{
+margin:auto;
+border-collapse: collapse;
+width:300px;
+}
+
+th, td{
+border:1px solid #ddd;
+padding:10px;
+}
+
+th{
+background-color:#4CAF50;
+color:white;
+}
+
+a{
+display:inline-block;
+margin-top:20px;
+text-decoration:none;
+background:#4CAF50;
+color:white;
+padding:10px 15px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📊 Election Results</h1>
+
+<table>
+
+<tr>
+<th>Candidate</th>
+<th>Votes</th>
+</tr>
+
+{% for candidate, count in results.items %}
+<tr>
+<td>{{ candidate }}</td>
+<td>{{ count }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">⬅ Back to Voting</a>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blockchain Explorer</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+}
+
+.block{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+.hash{
+    font-size:12px;
+    color:gray;
+    word-break: break-all;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔗 Blockchain Explorer</h1>
+
+{% for block in chain %}
+
+<div class="block">
+
+<h2>Block #{{ block.index }}</h2>
+
+<p><b>Timestamp:</b> {{ block.timestamp }}</p>
+
+<p><b>Votes:</b></p>
+
+<ul>
+{% for vote in block.votes %}
+<li>{{ vote }}</li>
+{% empty %}
+<li>No Votes</li>
+{% endfor %}
+</ul>
+
+<p class="hash"><b>Hash:</b> {{ block.hash }}</p>
+
+<p class="hash"><b>Previous Hash:</b> {{ block.previous_hash }}</p>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>

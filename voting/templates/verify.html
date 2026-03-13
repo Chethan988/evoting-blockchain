@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Blockchain Verification</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+text-align:center;
+}
+
+.container{
+width:500px;
+margin:auto;
+}
+
+.block{
+background:white;
+padding:15px;
+margin:15px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.valid{
+color:green;
+font-weight:bold;
+}
+
+.invalid{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Blockchain Verification</h1>
+
+<div class="container">
+
+{% for block in verification %}
+
+<div class="block">
+
+Block {{ block.index }} :
+
+{% if "Valid" in block.status %}
+<span class="valid">{{ block.status }}</span>
+{% else %}
+<span class="invalid">{{ block.status }}</span>
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>
